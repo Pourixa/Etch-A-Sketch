@@ -20,19 +20,30 @@ function newGrid()
     }
 }
 
-
-
-
-
-
-
+function generateColor()
+{
+    let R = Math.random();
+    let G = Math.random();
+    let B = Math.random();
+    return [R*255,G*255,B*255,0.1]
+}
 
 function draw (event)
 {
     if (event.target.classList.contains("dd"))
     {
         square = event.target;
-        square.style.backgroundColor = "red";
+        let RGB = square.style.backgroundColor.slice(square.style.backgroundColor.indexOf("("));
+        RGB = RGB.replace("(","").replace(")","").replaceAll(" ","").split(",")
+        RGB = RGB.map((i) => Number(i))
+        if (RGB.toString() === [255, 255, 255, 0].toString()) {
+            color = generateColor()
+            square.style.backgroundColor = `rgba(${color[0]} , ${color[1]} , ${color[2]},${color[3]})`
+        }
+        else
+            square.style.backgroundColor = `rgba(${RGB[0]} , ${RGB[1]} , ${RGB[2]},${RGB[3]+0.1})`
+
+        
     }
 }
 
@@ -53,7 +64,7 @@ function fullGrid(amount)
                 const INIT_DIV = document.createElement("div");
                 INIT_DIV.classList.add("dd");
                 INIT_DIV.setAttribute("style"
-                    ,`border: ${INIT_BORDER_SIZE}px solid black ; min-width: ${length}px ; min-height: ${length}px ; flex-shrink: 0;`);
+                    ,`border: ${INIT_BORDER_SIZE}px solid black ; min-width: ${length}px ; min-height: ${length}px ; flex-shrink: 0; background-color: rgba(255, 255, 255,0)`);
                 PAD.appendChild(INIT_DIV);
             }
         }
